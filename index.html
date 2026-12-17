@@ -299,6 +299,38 @@
       font-weight: 900;
     }
 
+    .day-badge {
+      min-width: 88px;
+      height: 68px;
+      padding: 6px 14px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .day-badge-label {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .day-badge-date {
+      font-family: "Noto Serif TC", serif;
+      font-size: 22px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
     .info-card {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -341,17 +373,17 @@
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     <section class="grid gap-4 lg:grid-cols-3">
       <article class="route-card border-t-4 border-t-[#9d1c2b]">
-        <p class="text-base font-bold text-[#9d1c2b]">初一 · 南投山林</p>
+        <p class="text-base font-bold text-[#9d1c2b]">Day 1（2/17 初一）· 南投山林</p>
         <h2 class="serif mt-1 text-2xl font-black">賞櫻與森林浴</h2>
         <p class="mt-2 text-base text-[#5c5148]">萬興宮祈福 → 石馬公園河津櫻 → 杉林溪</p>
       </article>
       <article class="route-card border-t-4 border-t-[#0f6b56]">
-        <p class="text-base font-bold text-[#0f6b56]">初二 · 苗栗牧場</p>
-        <h2 class="serif mt-1 text-2xl font-black">雙牧場與伴手禮</h2>
-        <p class="mt-2 text-base text-[#5c5148]">泉井牧場 → 飛牛牧場野餐 → 垂坤旗艦店 → 小火鍋</p>
+        <p class="text-base font-bold text-[#0f6b56]">Day 2（2/18 初二）· 苗栗祈福與牧場</p>
+        <h2 class="serif mt-1 text-2xl font-black">九華山、雙牧場與伴手禮</h2>
+        <p class="mt-2 text-base text-[#5c5148]">九華山大興善寺 → 泉井牧場 → 飛牛牧場野餐 → 垂坤旗艦店 → 小火鍋</p>
       </article>
       <article class="route-card border-t-4 border-t-[#9a5410]">
-        <p class="text-base font-bold text-[#9a5410]">初三 · 彰化順路</p>
+        <p class="text-base font-bold text-[#9a5410]">Day 3（2/19 初三）· 彰化順路</p>
         <h2 class="serif mt-1 text-2xl font-black">濕地、花田與老街</h2>
         <p class="mt-2 text-base text-[#5c5148]">芳苑海空步道 → 田尾公路花園 → 溪湖糖廠 → 鹿港老街</p>
       </article>
@@ -362,22 +394,25 @@
         <i class="fa-solid fa-layer-group" aria-hidden="true"></i>完整三日總覽
       </button>
       <button type="button" id="tab-btn-day1" class="tab-btn" data-day="day1" role="tab" aria-selected="false" onclick="switchTab('day1')">
-        <span class="h-3 w-3 rounded-full bg-[#c23b45]"></span>初一（南投杉林溪）
+        <span class="h-3 w-3 rounded-full bg-[#c23b45]"></span>Day 1 · 2/17 初一（南投杉林溪）
       </button>
       <button type="button" id="tab-btn-day2" class="tab-btn" data-day="day2" role="tab" aria-selected="false" onclick="switchTab('day2')">
-        <span class="h-3 w-3 rounded-full bg-[#14956f]"></span>初二（苗栗雙牧場）
+        <span class="h-3 w-3 rounded-full bg-[#14956f]"></span>Day 2 · 2/18 初二（九華山、雙牧場）
       </button>
       <button type="button" id="tab-btn-day3" class="tab-btn" data-day="day3" role="tab" aria-selected="false" onclick="switchTab('day3')">
-        <span class="h-3 w-3 rounded-full bg-[#d4892a]"></span>初三（芳苑、田尾、鹿港）
+        <span class="h-3 w-3 rounded-full bg-[#d4892a]"></span>Day 3 · 2/19 初三（芳苑、田尾、鹿港）
       </button>
     </div>
 
     <section id="tab-day1" class="day-sheet day-red tab-content">
       <div class="day-head">
         <div class="flex min-w-0 items-start gap-4">
-          <div class="day-seal shrink-0" aria-hidden="true">壹</div>
+          <div class="day-badge shrink-0" aria-label="Day 1 2/17">
+            <span class="day-badge-label">Day 1</span>
+            <span class="day-badge-date">2/17</span>
+          </div>
           <div class="min-w-0">
-            <p class="text-base font-bold text-[#f8e7b2]">2026年 新春第一天</p>
+            <p class="text-base font-bold text-[#f8e7b2]">2026/2/17（二）新春第一天</p>
             <h2 class="serif text-2xl sm:text-[28px] font-black leading-snug">初一：南投鹿谷石馬公園與杉林溪</h2>
           </div>
         </div>
@@ -523,10 +558,13 @@
     <section id="tab-day2" class="day-sheet day-green tab-content">
       <div class="day-head">
         <div class="flex min-w-0 items-start gap-4">
-          <div class="day-seal shrink-0" aria-hidden="true">貳</div>
+          <div class="day-badge shrink-0" aria-label="Day 2 2/18">
+            <span class="day-badge-label">Day 2</span>
+            <span class="day-badge-date">2/18</span>
+          </div>
           <div class="min-w-0">
-            <p class="text-base font-bold text-[#d9f5ea]">2026年 新春第二天</p>
-            <h2 class="serif text-2xl sm:text-[28px] font-black leading-snug">初二：苗栗苑裡泉井牧場、飛牛牧場與垂坤採購</h2>
+            <p class="text-base font-bold text-[#d9f5ea]">2026/2/18（三）新春第二天・07:00 提早出發</p>
+            <h2 class="serif text-2xl sm:text-[28px] font-black leading-snug">初二：九華山大興善寺、苑裡泉井牧場、飛牛牧場與垂坤採購</h2>
           </div>
         </div>
         <div class="flex flex-wrap gap-3 text-base font-bold">
@@ -563,65 +601,80 @@
           </thead>
           <tbody>
             <tr>
-              <td class="time text-[#0f6b56]">07:30</td>
+              <td class="time text-[#0f6b56]">07:00</td>
               <td><span class="pill pill-mute">—</span></td>
-              <td class="time">07:30</td>
+              <td class="time">07:00</td>
               <td><div class="spot-name"><i class="fa-solid fa-location-dot mr-2 text-[#8a7b6b]" aria-hidden="true"></i>神岡高工（集合出發）</div></td>
               <td>—</td>
-              <td class="time">07:30</td>
+              <td class="time">07:00</td>
               <td>$0</td>
               <td>$0</td>
-              <td>避開初二國道回娘家尖峰車潮，提早集合準時出發</td>
+              <td>因應新增九華山行程，提早至 07:00 集合出發，避開初二國道回娘家尖峰車潮</td>
             </tr>
             <tr>
-              <td class="time">07:30</td>
+              <td class="time">07:00</td>
               <td><span class="pill">35 分鐘</span></td>
-              <td class="time">08:05</td>
+              <td class="time">07:35</td>
+              <td>
+                <div class="spot-name"><i class="fa-solid fa-gopuram mr-2 text-[#9d1c2b]" aria-hidden="true"></i>苗栗三義・九華山大興善寺</div>
+                <p class="mt-1 text-base text-[#5c5148]">新春禮佛祈福、喝大悲水（佛茶）、享用平安麵</p>
+                <a class="guide-link" href="https://jamesdiscover.tw/blog/31567138" target="_blank" rel="noopener noreferrer">圖文介紹・九華山大興善寺平安麵</a>
+              </td>
+              <td>1 小時</td>
+              <td class="time">08:35</td>
+              <td>$0</td>
+              <td>$0</td>
+              <td>國 1 三義交流道下即達；早晨參拜清幽人較少，殿內請勿拍照且勿攜帶葷食</td>
+            </tr>
+            <tr>
+              <td class="time">08:35</td>
+              <td><span class="pill">25 分鐘</span></td>
+              <td class="time">09:00</td>
               <td>
                 <div class="spot-name"><i class="fa-solid fa-cow mr-2 text-[#0f6b56]" aria-hidden="true"></i>苗栗苑裡・泉井牧場</div>
                 <a class="guide-link" href="https://fbuon.com/blog/post/20180101" target="_blank" rel="noopener noreferrer">圖文介紹・天生寶家族</a>
               </td>
-              <td>2 小時</td>
-              <td class="time">10:05</td>
+              <td>1小時30分</td>
+              <td class="time">10:30</td>
               <td>$0</td>
               <td>$0</td>
-              <td>純樸酪農牧場、近距離看乳牛、純天然鮮奶小點</td>
+              <td>由三義沿苗 130 縣道西行直達苑裡；純樸酪農牧場、近距離看乳牛、品嚐鮮奶小點</td>
             </tr>
             <tr class="is-highlight">
-              <td class="time">10:05</td>
-              <td><span class="pill">25 分鐘</span></td>
               <td class="time">10:30</td>
+              <td><span class="pill">25 分鐘</span></td>
+              <td class="time">10:55</td>
               <td>
                 <div class="spot-name"><i class="fa-solid fa-clover mr-2 text-[#0f6b56]" aria-hidden="true"></i>苗栗通霄・飛牛牧場</div>
                 <p class="mt-1 font-bold text-[#9a5410]"><i class="fa-solid fa-utensils mr-1" aria-hidden="true"></i>自行先帶午餐野餐</p>
                 <a class="guide-link" href="https://puddings.tw/flyingcow/" target="_blank" rel="noopener noreferrer">圖文介紹・Pudding 大草原</a>
               </td>
-              <td class="font-bold text-[#0f6b56]">5 小時</td>
-              <td class="time">15:30</td>
+              <td class="font-bold text-[#0f6b56]">4小時30分</td>
+              <td class="time">15:25</td>
               <td class="font-bold text-[#9d1c2b]">$280</td>
               <td class="font-bold text-[#1d4f86]">$50</td>
               <td>大草原漫步野餐、餵小牛喝奶、擠牛奶互動體驗</td>
             </tr>
             <tr>
-              <td class="time">15:30</td>
+              <td class="time">15:25</td>
               <td><span class="pill">30 分鐘</span></td>
-              <td class="time">16:00</td>
+              <td class="time">15:55</td>
               <td>
                 <div class="spot-name"><i class="fa-solid fa-bag-shopping mr-2 text-[#e11d48]" aria-hidden="true"></i>苑裡・垂坤肉鬆旗艦店</div>
                 <a class="guide-link" href="https://baofamily.tw/chuei-kun/" target="_blank" rel="noopener noreferrer">圖文介紹・來飽寶家必買</a>
               </td>
               <td>1 小時</td>
-              <td class="time">17:00</td>
+              <td class="time">16:55</td>
               <td>$0</td>
               <td>$0</td>
               <td>位於國 3 苑裡交流道旁，南下極順路採買新年伴手禮</td>
             </tr>
             <tr>
-              <td class="time">17:00</td>
+              <td class="time">16:55</td>
               <td><span class="pill">35 分鐘</span></td>
-              <td class="time">17:35</td>
+              <td class="time">17:30</td>
               <td><div class="spot-name"><i class="fa-solid fa-house mr-2 text-[#8a7b6b]" aria-hidden="true"></i>Go Home（回家放戰利品／整裝）</div></td>
-              <td>25 分鐘</td>
+              <td>30 分鐘</td>
               <td class="time">18:00</td>
               <td>$0</td>
               <td>$0</td>
@@ -636,7 +689,7 @@
               <td class="time">20:00</td>
               <td>約 $350</td>
               <td>$0</td>
-              <td>春節暖心圍爐吃火鍋，結束牧場舒壓一日遊</td>
+              <td>春節暖心圍爐吃火鍋，結束祈福與牧場舒壓一日遊</td>
             </tr>
           </tbody>
           <tfoot>
@@ -644,7 +697,7 @@
               <td colspan="6" class="text-right">初二小計</td>
               <td class="text-[#9d1c2b]">$280／人</td>
               <td class="text-[#1d4f86]">$50／車</td>
-              <td>不含小火鍋個人餐飲自由消費</td>
+              <td>不含小火鍋個人餐飲自由消費；九華山免費入寺與停車</td>
             </tr>
           </tfoot>
         </table>
@@ -653,34 +706,43 @@
         <article class="rounded-2xl border border-[#eadcc4] border-l-4 border-l-[#8a7b6b] bg-white p-4">
           <div class="flex items-start justify-between gap-3">
             <h3 class="spot-name">神岡高工出發</h3>
-            <span class="time text-[#0f6b56]">07:30</span>
+            <span class="time text-[#0f6b56]">07:00</span>
           </div>
-          <p class="mt-2 text-base">提早集合，避開初二走春塞車。</p>
+          <p class="mt-2 text-base">提早至 07:00 集合出發，避開初二走春塞車並銜接九華山行程。</p>
+        </article>
+        <article class="rounded-2xl border border-[#eadcc4] border-l-4 border-l-[#9d1c2b] bg-white p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="spot-name">三義九華山大興善寺</h3>
+            <span class="time">07:35</span>
+          </div>
+          <p class="mt-2 text-base">車程 35 分鐘。滯留 1 小時，08:35 離開。門票 $0，停車 $0。</p>
+          <p class="mt-1 text-base text-[#5c5148]">新春禮佛祈福、喝佛茶、品嚐免費平安麵；殿內禁止拍照且勿帶葷食。</p>
+          <a class="guide-link" href="https://jamesdiscover.tw/blog/31567138" target="_blank" rel="noopener noreferrer">圖文介紹・九華山大興善寺平安麵</a>
         </article>
         <article class="rounded-2xl border border-[#eadcc4] border-l-4 border-l-[#0f6b56] bg-white p-4">
           <div class="flex items-start justify-between gap-3">
             <h3 class="spot-name">苑裡泉井牧場</h3>
-            <span class="time">08:05</span>
+            <span class="time">09:00</span>
           </div>
-          <p class="mt-2 text-base">車程 35 分鐘。滯留 2 小時，10:05 離開。門票 $0，停車 $0。</p>
+          <p class="mt-2 text-base">沿苗 130 縣道車程 25 分鐘。滯留 1 小時 30 分，10:30 離開。門票 $0，停車 $0。</p>
           <p class="mt-1 text-base text-[#5c5148]">純樸酪農牧場，近距離看乳牛、品嚐鮮奶小點。</p>
           <a class="guide-link" href="https://fbuon.com/blog/post/20180101" target="_blank" rel="noopener noreferrer">圖文介紹・天生寶家族</a>
         </article>
         <article class="rounded-2xl border border-[#e7c98a] border-l-4 border-l-[#d4892a] bg-[#fff8ee] p-4">
           <div class="flex items-start justify-between gap-3">
             <h3 class="spot-name">通霄飛牛牧場</h3>
-            <span class="time">10:30</span>
+            <span class="time">10:55</span>
           </div>
           <p class="mt-2 text-base font-bold text-[#9a5410]">自帶午餐野餐</p>
-          <p class="mt-1 text-base">車程 25 分鐘。滯留 5 小時，15:30 離開。門票 $280／人，停車 $50／車。</p>
+          <p class="mt-1 text-base">車程 25 分鐘。滯留 4 小時 30 分，15:25 離開。門票 $280／人，停車 $50／車。</p>
           <a class="guide-link" href="https://puddings.tw/flyingcow/" target="_blank" rel="noopener noreferrer">圖文介紹・Pudding 大草原</a>
         </article>
         <article class="rounded-2xl border border-[#eadcc4] border-l-4 border-l-[#e11d48] bg-white p-4">
           <div class="flex items-start justify-between gap-3">
             <h3 class="spot-name">垂坤肉鬆旗艦店</h3>
-            <span class="time">16:00</span>
+            <span class="time">15:55</span>
           </div>
-          <p class="mt-2 text-base">車程 30 分鐘，國 3 交流道旁。滯留 1 小時，17:00 離開。</p>
+          <p class="mt-2 text-base">車程 30 分鐘，國 3 交流道旁。滯留 1 小時，16:55 離開。</p>
           <a class="guide-link" href="https://baofamily.tw/chuei-kun/" target="_blank" rel="noopener noreferrer">圖文介紹・來飽寶家必買</a>
         </article>
         <article class="rounded-2xl border border-[#eadcc4] border-l-4 border-l-[#ea580c] bg-white p-4">
@@ -688,7 +750,7 @@
             <h3 class="spot-name">回神岡後吃小火鍋</h3>
             <span class="time text-[#c2410c]">18:15</span>
           </div>
-          <p class="mt-2 text-base">17:35 先返家放伴手禮，18:15 開鍋，約 1 小時 45 分，餐費約 $350。</p>
+          <p class="mt-2 text-base">17:30 先返家放伴手禮與整裝，18:15 開鍋，約 1 小時 45 分，餐費約 $350。</p>
         </article>
       </div>
     </section>
@@ -696,9 +758,12 @@
     <section id="tab-day3" class="day-sheet day-amber tab-content">
       <div class="day-head">
         <div class="flex min-w-0 items-start gap-4">
-          <div class="day-seal shrink-0" aria-hidden="true">參</div>
+          <div class="day-badge shrink-0" aria-label="Day 3 2/19">
+            <span class="day-badge-label">Day 3</span>
+            <span class="day-badge-date">2/19</span>
+          </div>
           <div class="min-w-0">
-            <p class="text-base font-bold text-[#fde8c4]">2026年 新春第三天・07:00 從容出發</p>
+            <p class="text-base font-bold text-[#fde8c4]">2026/2/19（四）新春第三天・07:00 從容出發</p>
             <h2 class="serif text-2xl sm:text-[28px] font-black leading-snug">初三：芳苑海空步道、田尾公路花園、溪湖糖廠與鹿港老街</h2>
           </div>
         </div>
@@ -892,7 +957,7 @@
           <h3 class="serif flex items-center gap-2 text-xl font-black">
             <i class="fa-solid fa-wallet text-[#b8893a]" aria-hidden="true"></i>三日費用明細彙總
           </h3>
-          <p class="mt-1 text-base text-[#6d6256]">初一至初三</p>
+          <p class="mt-1 text-base text-[#6d6256]">2/17（初一）至 2/19（初三）</p>
         </div>
         <div class="flex flex-wrap items-end gap-x-8 gap-y-2">
           <div>
@@ -907,17 +972,17 @@
       </div>
       <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <article class="rounded-2xl border border-[#eadcc4] border-t-4 border-t-[#9d1c2b] bg-[#fffdf8] p-4">
-          <p class="text-base font-bold text-[#9d1c2b]">初一</p>
+          <p class="text-base font-bold text-[#9d1c2b]">Day 1 · 2/17（初一）</p>
           <h4 class="serif mt-1 text-lg font-black">杉林溪門票＋停車</h4>
           <p class="time mt-3 text-lg">門票 $350<span class="mx-2 text-[#c9b89a]">／</span>車 $100</p>
         </article>
         <article class="rounded-2xl border border-[#eadcc4] border-t-4 border-t-[#0f6b56] bg-[#fffdf8] p-4">
-          <p class="text-base font-bold text-[#0f6b56]">初二</p>
+          <p class="text-base font-bold text-[#0f6b56]">Day 2 · 2/18（初二）</p>
           <h4 class="serif mt-1 text-lg font-black">飛牛牧場門票＋停車</h4>
           <p class="time mt-3 text-lg">門票 $280<span class="mx-2 text-[#c9b89a]">／</span>車 $50</p>
         </article>
         <article class="rounded-2xl border border-[#eadcc4] border-t-4 border-t-[#9a5410] bg-[#fffdf8] p-4">
-          <p class="text-base font-bold text-[#9a5410]">初三</p>
+          <p class="text-base font-bold text-[#9a5410]">Day 3 · 2/19（初三）</p>
           <h4 class="serif mt-1 text-lg font-black">溪湖糖廠五分車＋鹿港停車</h4>
           <p class="time mt-3 text-lg">活動 $150<span class="mx-2 text-[#c9b89a]">／</span>車 $50</p>
         </article>
